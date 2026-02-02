@@ -1,0 +1,396 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffeef8 0%, #fff0f5 50%, #ffe4ec 100%);
+    min-height: 100vh;
+}
+
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+.hearts-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hearts-bg::before {
+    content: '💕 💗 💖 💝 💕 💗 💖 💝 💕 💗';
+    position: absolute;
+    font-size: 30px;
+    opacity: 0.1;
+    animation: floatHearts 20s linear infinite;
+    white-space: nowrap;
+}
+
+@keyframes floatHearts {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-100vh) rotate(360deg); }
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 20px;
+    max-width: 900px;
+    width: 100%;
+}
+
+/* Sekcja 1: Powitanie */
+#welcome {
+    background: linear-gradient(135deg, #fff5f8 0%, #ffeef5 100%);
+}
+
+#welcome h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #e75480;
+    text-shadow: 2px 2px 4px rgba(231, 84, 128, 0.2);
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#typing-text::after {
+    content: '|';
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.btn-main {
+    margin-top: 40px;
+    padding: 18px 60px;
+    font-size: 1.4rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ff6b9d 0%, #e75480 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(231, 84, 128, 0.4);
+}
+
+.btn-main:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 35px rgba(231, 84, 128, 0.5);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Sekcja 2: Galeria */
+#gallery {
+    background: linear-gradient(135deg, #ffd9e8 0%, #ffcce0 50%, #ffc0d5 100%);
+}
+
+#gallery h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #d63384;
+    margin-bottom: 30px;
+}
+
+.photos-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.photo-card {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s ease;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-card.locked {
+    filter: grayscale(100%) brightness(0.7);
+    transform: scale(0.95);
+}
+
+.photo-card.locked .heart-overlay {
+    pointer-events: none;
+}
+
+.photo-card.unlocked {
+    filter: none;
+    transform: scale(1);
+    animation: unlockPulse 0.5s ease;
+}
+
+@keyframes unlockPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.heart-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 192, 203, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.heart-overlay:hover {
+    background: rgba(255, 192, 203, 0.5);
+}
+
+.heart {
+    font-size: 60px;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.heart:hover {
+    transform: scale(1.2);
+}
+
+.photo-card.clicked .heart-overlay {
+    background: transparent;
+    pointer-events: none;
+}
+
+.photo-card.clicked .heart {
+    animation: heartBurst 0.6s ease forwards;
+}
+
+@keyframes heartBurst {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(2); opacity: 0.8; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+/* Pytanie */
+#question-container {
+    animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.big-question {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #c41e5c;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(196, 30, 92, 0.2);
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    position: relative;
+    min-height: 80px;
+}
+
+.btn-answer {
+    padding: 18px 50px;
+    font-size: 1.5rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+}
+
+.btn-yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 35px rgba(40, 167, 69, 0.5);
+}
+
+.btn-no {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+    position: absolute;
+    transition: all 0.1s ease;
+}
+
+/* Sekcja 3: Finał */
+#finale {
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 50%, #ffd9e8 100%);
+}
+
+.finale-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #e75480;
+    margin-bottom: 15px;
+    animation: bounceIn 0.8s ease;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.pizza-container {
+    margin: 30px auto;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.pizza-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.finale-message {
+    font-size: 1.3rem;
+    color: #6c5b7b;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.highlight {
+    display: block;
+    margin-top: 15px;
+    font-size: 1.3rem;
+    color: #e75480;
+    font-weight: 600;
+}
+
+.floating-hearts {
+    margin-top: 20px;
+    font-size: 2rem;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.floating-hearts span {
+    display: inline-block;
+    animation: floatHeart 2s ease-in-out infinite;
+}
+
+.floating-hearts span:nth-child(1) { animation-delay: 0s; }
+.floating-hearts span:nth-child(2) { animation-delay: 0.2s; }
+.floating-hearts span:nth-child(3) { animation-delay: 0.4s; }
+.floating-hearts span:nth-child(4) { animation-delay: 0.6s; }
+.floating-hearts span:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes floatHeart {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.celebration::before {
+    content: '🎉 💕 🎊 💖 🎉 💗 🎊 💝';
+    animation: floatHearts 15s linear infinite;
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+    #welcome h1 {
+        font-size: 2.2rem;
+    }
+
+    .photo-card {
+        width: 200px;
+        height: 200px;
+    }
+
+    .big-question {
+        font-size: 2rem;
+    }
+
+    .buttons-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .btn-no {
+        position: relative;
+    }
+
+    .pizza-container {
+        width: 250px;
+        height: 250px;
+    }
+
+    .finale-title {
+        font-size: 2.8rem;
+    }
+
+    .finale-message {
+        font-size: 1.2rem;
+    }
+}

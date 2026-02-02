@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dla Zuzi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sekcja 1: Powitanie -->
+    <section id="welcome" class="screen active">
+        <div class="hearts-bg"></div>
+        <div class="content">
+            <h1 id="typing-text"></h1>
+            <button id="btn-jakie" class="btn-main hidden">Jakie?</button>
+        </div>
+    </section>
+
+    <!-- Sekcja 2: Galeria zdjęć -->
+    <section id="gallery" class="screen">
+        <div class="hearts-bg"></div>
+        <div class="content">
+            <h2>Nasze wspólne chwile</h2>
+            <div class="photos-container">
+                <div class="photo-card" id="photo1">
+                    <img src="zdjecia/1.jpg" alt="Nasze zdjęcie 1">
+                    <div class="heart-overlay" onclick="clickHeart(1)">
+                        <span class="heart">❤️</span>
+                    </div>
+                </div>
+                <div class="photo-card locked" id="photo2">
+                    <img src="zdjecia/2.jpg" alt="Nasze zdjęcie 2">
+                    <div class="heart-overlay" onclick="clickHeart(2)">
+                        <span class="heart">❤️</span>
+                    </div>
+                </div>
+                <div class="photo-card locked" id="photo3">
+                    <img src="zdjecia/3.jpg" alt="Nasze zdjęcie 3">
+                    <div class="heart-overlay" onclick="clickHeart(3)">
+                        <span class="heart">❤️</span>
+                    </div>
+                </div>
+            </div>
+            <div id="question-container" class="hidden">
+                <h2 class="big-question">Czy zostaniesz moją Walentynką?</h2>
+                <div class="buttons-container">
+                    <button id="btn-tak" class="btn-answer btn-yes" onclick="sayYes()">TAK</button>
+                    <button id="btn-nie" class="btn-answer btn-no">NIE</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja 3: Finał -->
+    <section id="finale" class="screen">
+        <div class="hearts-bg celebration"></div>
+        <div class="content">
+            <h1 class="finale-title">Wiedziałem!</h1>
+            <div class="pizza-container">
+                <img src="zdjecia/pizza.png" alt="Pizza" class="pizza-img">
+            </div>
+            <p class="finale-message">
+                Fajno, to widzimy się 14 lutego!<br>
+                <span class="highlight">Poczuj się zaproszona na prze prze pyszną pizzke w Olio!</span>
+                <span class="highlight">Nie zapomnij wziąć ze sobą Twojego słodkiego uśmiechu!</span>
+                <span class="highlight">Kocham Cię! Twój Eryś</span>
+            </p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
